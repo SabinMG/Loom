@@ -151,6 +151,15 @@ cmake --build build -j
 ./build/bin/loom_vulkan_host                     # --gpu cpu, --validation, --light, --scale S, --capture
 ```
 
+CMake presets put each configuration in its own folder under `build/`:
+
+```bash
+cmake --preset debug      # also: release, asan (Debug + AddressSanitizer + UBSan)
+cmake --build --preset debug -j
+ctest --preset debug
+./build/debug/bin/loom_gallery
+```
+
 Options:
 - `LOOM_BUILD_EXAMPLES` and `LOOM_BUILD_TESTS`: on when this is the top-level project.
 - `LOOM_WARNINGS`: strict warnings.
