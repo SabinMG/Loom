@@ -1,0 +1,10 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+if(@LOOM_EXPORT_VULKAN@)
+    find_dependency(Vulkan) # for Loom::vulkan
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/LoomTargets.cmake")
+set_and_check(Loom_FONT_DIR "@PACKAGE_CMAKE_INSTALL_DATADIR@/Loom/fonts")
+check_required_components(Loom)
